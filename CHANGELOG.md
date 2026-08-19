@@ -23,8 +23,8 @@
 
 ## 0.1.7
 
-* Further increased upper version range for `package_info_plus`. Thanks to
-  @hakonber ([#5](https://github.com/Bungeefan/flutter_debug_overlay/issues/5)).
+* Further increased upper version range for `package_info_plus`. Thanks to @hakonber
+  ([#5](https://github.com/Bungeefan/flutter_debug_overlay/issues/5)).
 
 ## 0.1.6
 
@@ -75,12 +75,12 @@
 
 ## 0.0.1+2
 
-* Further fixed "setState() or markNeedsBuild() called during build" errors.
+* Further fixed "`setState()` or `markNeedsBuild()` called during build" errors.
 
 ## 0.0.1+1
 
 * Fixed pub.dev platforms.
-* Fixed "setState() or markNeedsBuild() called during build".
+* Fixed "`setState()` or `markNeedsBuild()` called during build".
 
 ## 0.0.1
 
