@@ -58,7 +58,7 @@ class LogItem extends StatelessWidget {
                 icon: const Icon(Icons.copy),
                 tooltip: "Copy message",
                 onPressed: () {
-                  Utils.copyToClipboard(context, value: entry.message);
+                  Utils.copyToClipboard(context, value: entry.message.toString());
                 },
               ),
             ],
@@ -66,7 +66,7 @@ class LogItem extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 8.0),
             child: Text(
-              entry.message,
+              entry.message.toString(),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
