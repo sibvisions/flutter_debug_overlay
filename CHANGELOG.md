@@ -1,3 +1,11 @@
+## 0.2.0
+
+* Migrated to [`material_ui`](https://pub.dev/packages/material_ui).
+* Added `DebugHttpHandler` to allow further customization (e.g. custom body widget).
+* Added additional `MediaQuery` properties.
+* Switched to adaptive progress indicator.
+* Bumped Flutter SDK to `3.47`.
+
 ## 0.1.11
 
 * Increased version range for `package_info_plus`, `device_info_plus` and `flutter_json`. Thanks to
