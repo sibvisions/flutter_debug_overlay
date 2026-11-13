@@ -121,6 +121,12 @@ class MediaQueryInfoEntry extends StatelessWidget {
         value: data.boldText,
         ifTrue: "Use bold text",
       ),
+      DebugFlagProperty(
+        "Supports announce",
+        value: data.supportsAnnounce,
+        ifTrue: "Supports announce",
+        tooltip: "Whether accessibility announcements are supported on the current platform.",
+      ),
       DebugEnumProperty("Navigation Mode", data.navigationMode),
       DebugBlock(
         name: "Gesture Settings",
@@ -138,6 +144,46 @@ class MediaQueryInfoEntry extends StatelessWidget {
             tooltip: "The number of logical pixels a pointer is allowed to drift before it is considered an intentional pan.",
           ),
         ],
+      ),
+      DebugFlagProperty(
+        "System Context Menu",
+        value: data.supportsShowingSystemContextMenu,
+        ifTrue: "Supports showing the system context menu",
+      ),
+      DebugProperty(
+        "Line Height Scale Factor Override",
+        data.lineHeightScaleFactorOverride,
+        ifNull: "unset",
+        tooltip: "The height of the text, as a multiple of the font size.",
+      ),
+      DebugBlock(
+        name: "Spacing Overrides",
+        children: [
+          DebugProperty(
+            "Letter",
+            data.letterSpacingOverride,
+            ifNull: "unset",
+            tooltip: "The amount of space (in logical pixels) to add between each letter in a piece of text.",
+          ),
+          DebugProperty(
+            "Word",
+            data.wordSpacingOverride,
+            ifNull: "unset",
+            tooltip: "The amount of space (in logical pixels) to add at each sequence of white-space (i.e. between each word) in a piece of text.",
+          ),
+          DebugProperty(
+            "Paragraph",
+            data.paragraphSpacingOverride,
+            ifNull: "unset",
+            tooltip: "The amount of space (in logical pixels) to add following each paragraph in a piece of text.",
+          ),
+        ],
+      ),
+      DebugProperty(
+        "Display corner radii",
+        data.displayCornerRadii,
+        ifNull: "Unknown",
+        tooltip: "The radii of the display corners in logical pixels.",
       ),
     ];
   }
