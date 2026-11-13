@@ -110,15 +110,12 @@ class DebugOverlay extends StatefulWidget {
       if (!kIsWeb) PlatformInfoEntry(),
     ],
     required this.child,
-  })  : maintainState = maintainState ?? true,
-        detectorBuilder = detectorBuilder ?? _buildDetector,
-        hiddenFields = hiddenFields.map((e) => e.toLowerCase()).toList();
+  }) : maintainState = maintainState ?? true,
+       detectorBuilder = detectorBuilder ?? _buildDetector,
+       hiddenFields = hiddenFields.map((e) => e.toLowerCase()).toList();
 
   static Widget _buildDetector(VoidCallback onDetect, Widget child) {
-    return DebugDetector(
-      onDetect: onDetect,
-      child: child,
-    );
+    return DebugDetector(onDetect: onDetect, child: child);
   }
 
   /// Convenience builder for [WidgetsApp.builder].
@@ -211,11 +208,11 @@ class DebugOverlayState extends State<DebugOverlay> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_backButtonDispatcher == null) {
-      BackButtonDispatcher? parentDispatcher =
-          Router.maybeOf(context)?.backButtonDispatcher;
+      BackButtonDispatcher? parentDispatcher = Router.maybeOf(context)
+          ?.backButtonDispatcher;
       _backButtonDispatcher =
           parentDispatcher?.createChildBackButtonDispatcher() ??
-              RootBackButtonDispatcher();
+          RootBackButtonDispatcher();
       _backButtonDispatcher!.takePriority();
       _backButtonDispatcher!.addCallback(_dispatchBackButton);
     }
@@ -275,12 +272,11 @@ class DebugOverlayState extends State<DebugOverlay> {
         child: Theme(
           data: Theme.of(context).copyWith(
             appBarTheme: Theme.of(context).appBarTheme.copyWith(
-                  foregroundColor: Theme.of(context).colorScheme.onSurface,
-                  backgroundColor: Colors.transparent,
-                  elevation: 0,
-                ),
-            scaffoldBackgroundColor: Theme.of(context)
-                .scaffoldBackgroundColor
+              foregroundColor: Theme.of(context).colorScheme.onSurface,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+            ),
+            scaffoldBackgroundColor: Theme.of(context).scaffoldBackgroundColor
                 .withValues(alpha: widget.opacity),
           ),
           child: HeroControllerScope(
@@ -294,9 +290,7 @@ class DebugOverlayState extends State<DebugOverlay> {
                     return Scaffold(
                       appBar: AppBar(
                         title: const Text("Debug"),
-                        actions: [
-                          CloseButton(onPressed: toggleVisibility),
-                        ],
+                        actions: [CloseButton(onPressed: toggleVisibility)],
                       ),
                       body: PageTabSwitcher(
                         initialIndex: widget.initialTabIndex,

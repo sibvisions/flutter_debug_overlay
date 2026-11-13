@@ -7,8 +7,5 @@ class DebugAction {
   final String name;
   final VoidCallback onAction;
 
-  const DebugAction({
-    required this.name,
-    required this.onAction,
-  });
+  const DebugAction({required this.name, required this.onAction});
 }

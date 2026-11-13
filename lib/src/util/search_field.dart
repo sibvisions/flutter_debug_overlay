@@ -38,8 +38,10 @@ class _SearchFieldState extends State<SearchField> {
             : null,
         suffixIconConstraints: BoxConstraints.tight(const Size.square(40)),
         isDense: true,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12.0, vertical: 14.0),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12.0,
+          vertical: 14.0,
+        ),
         border: const OutlineInputBorder(
           borderRadius: BorderRadius.all(Radius.circular(20)),
         ),

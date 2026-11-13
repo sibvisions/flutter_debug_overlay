@@ -17,11 +17,7 @@ import 'info/properties.dart';
 class DebugInfoEntry extends StatelessWidget {
   static const double _kChildrenPadding = 6.0;
 
-  const DebugInfoEntry({
-    super.key,
-    required this.title,
-    required this.data,
-  });
+  const DebugInfoEntry({super.key, required this.title, required this.data});
 
   final Widget title;
   final Future<List<DebugPropertyNode>> data;
@@ -48,9 +44,7 @@ class DebugInfoEntry extends StatelessWidget {
 
           if (snapshot.data!.isNotEmpty) {
             return SelectionArea(
-              child: Column(
-                children: buildChildren(snapshot.data!),
-              ),
+              child: Column(children: buildChildren(snapshot.data!)),
             );
           } else {
             return Center(
@@ -81,10 +75,7 @@ class DebugInfoEntry extends StatelessWidget {
 
       Widget wrapTooltip(Widget child, {String? tooltip}) {
         if (tooltip != null) {
-          return Tooltip(
-            message: tooltip,
-            child: child,
-          );
+          return Tooltip(message: tooltip, child: child);
         }
         return child;
       }
@@ -133,10 +124,7 @@ class DebugInfoEntry extends StatelessWidget {
                   child: Text(description),
                 ),
               ...buildChildren(child.getProperties(), _kChildrenPadding),
-              if (nextChildren.isNotEmpty)
-                Column(
-                  children: nextChildren,
-                )
+              if (nextChildren.isNotEmpty) Column(children: nextChildren),
             ],
           ),
         ),

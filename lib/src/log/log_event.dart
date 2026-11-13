@@ -15,8 +15,7 @@ enum LogLevel {
   @Deprecated("Use [fatal] instead.")
   wtf(5999),
   fatal(6000),
-  off(10000),
-  ;
+  off(10000);
 
   final int value;
 

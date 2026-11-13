@@ -48,7 +48,8 @@ class RequestPageState extends State<RequestPage>
       physics: !Theme.of(context).useMaterial3
           ? const BouncingScrollPhysics()
           : null,
-      itemCount: widget.children.length +
+      itemCount:
+          widget.children.length +
           3 +
           (widget.httpInteraction.request?.additionalData != null ? 1 : 0),
       itemBuilder: (context, index) {
@@ -82,9 +83,7 @@ class RequestPageState extends State<RequestPage>
               hiddenKeys: widget.hiddenFields,
             );
           default:
-            return const Center(
-              child: Text("Empty"),
-            );
+            return const Center(child: Text("Empty"));
         }
       },
       separatorBuilder: (context, index) => const SizedBox(height: 12),

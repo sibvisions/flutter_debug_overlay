@@ -25,9 +25,7 @@ class DebugDetector extends StatelessWidget {
     this.acceptSlopTolerance,
     this.pointers = 2,
     this.useHapticFeedback = true,
-    this.shortcuts = const [
-      SingleActivator(LogicalKeyboardKey.f12, alt: true),
-    ],
+    this.shortcuts = const [SingleActivator(LogicalKeyboardKey.f12, alt: true)],
     required this.child,
   });
 
@@ -38,27 +36,27 @@ class DebugDetector extends StatelessWidget {
     }
 
     return CallbackShortcuts(
-      bindings: {
-        for (var shortcut in shortcuts) shortcut: onDetect!,
-      },
+      bindings: {for (var shortcut in shortcuts) shortcut: onDetect!},
       child: RawGestureDetector(
         gestures: {
-          MultiLongPressGestureRecognizer: GestureRecognizerFactoryWithHandlers<
-              MultiLongPressGestureRecognizer>(
-            () => MultiLongPressGestureRecognizer(
-              duration: delay,
-              preAcceptSlopTolerance: acceptSlopTolerance,
-              pointerThreshold: pointers,
-            ),
-            (instance) {
-              instance.onMultiLongPress = (details) {
-                if (useHapticFeedback) {
-                  HapticFeedback.vibrate();
-                }
-                onDetect!.call();
-              };
-            },
-          ),
+          MultiLongPressGestureRecognizer:
+              GestureRecognizerFactoryWithHandlers<
+                MultiLongPressGestureRecognizer
+              >(
+                () => MultiLongPressGestureRecognizer(
+                  duration: delay,
+                  preAcceptSlopTolerance: acceptSlopTolerance,
+                  pointerThreshold: pointers,
+                ),
+                (instance) {
+                  instance.onMultiLongPress = (details) {
+                    if (useHapticFeedback) {
+                      HapticFeedback.vibrate();
+                    }
+                    onDetect!.call();
+                  };
+                },
+              ),
         },
         child: child,
       ),

@@ -61,14 +61,10 @@ class _ExpandableCardState extends State<ExpandableCard> {
             children: [
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(
-                    top: 16,
-                    bottom: 16,
-                  ),
+                  padding: const EdgeInsets.only(top: 16, bottom: 16),
                   child: DefaultTextStyle.merge(
-                    style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                          fontWeight: FontWeight.w900,
-                        ),
+                    style: Theme.of(context).textTheme.labelLarge!
+                        .copyWith(fontWeight: FontWeight.w900),
                     child: widget.title,
                   ),
                 ),
@@ -103,10 +99,7 @@ class _ExpandableCardState extends State<ExpandableCard> {
           ),
           if (widget.child != null && expanded)
             Padding(
-              padding: const EdgeInsets.only(
-                bottom: 16,
-                right: 16 - 4.5,
-              ),
+              padding: const EdgeInsets.only(bottom: 16, right: 16 - 4.5),
               child: widget.child!,
             ),
         ],

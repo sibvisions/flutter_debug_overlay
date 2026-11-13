@@ -30,10 +30,7 @@ class Selector<T> extends StatelessWidget {
       onSelected: onSelected,
       itemBuilder: (context) => [
         for (var entry in values.entries)
-          PopupMenuItem<T>(
-            value: entry.value,
-            child: Text(entry.key),
-          ),
+          PopupMenuItem<T>(value: entry.value, child: Text(entry.key)),
       ],
       padding: EdgeInsets.zero,
       iconSize: iconSize,

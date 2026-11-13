@@ -29,10 +29,8 @@ class LevelSelector extends StatelessWidget {
       },
       selectedValue: level,
       onSelected: onLevelChanged,
-      valueBuilder: (key, level) => Icon(
-        levelToIcon(level),
-        color: LogEvent.getLevelColorOrNull(level),
-      ),
+      valueBuilder: (key, level) =>
+          Icon(levelToIcon(level), color: LogEvent.getLevelColorOrNull(level)),
       iconSize: iconSize,
       splashRadius: splashRadius,
     );

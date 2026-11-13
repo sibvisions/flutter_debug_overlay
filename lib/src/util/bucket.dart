@@ -10,10 +10,7 @@ import '../debug_overlay.dart';
 /// If [maxStorage] gets exceeded, the first entries are removed.
 /// if [maxStorage] is -1, no entries are discarded.
 class Bucket<T> extends ChangeNotifier {
-  Bucket({
-    int? maxStoredEntries = 100,
-    this.allowDuplicates = false,
-  }) : _maxStoredEntries = maxStoredEntries;
+  Bucket({this._maxStoredEntries = 100, this.allowDuplicates = false});
 
   final Queue<T> _entries = Queue<T>();
   int? _maxStoredEntries;

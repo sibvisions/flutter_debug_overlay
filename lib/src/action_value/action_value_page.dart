@@ -24,10 +24,7 @@ class ActionValuePage extends StatelessWidget {
       return ActionPage(entries: actions);
     }
 
-    return SplitPage(
-      mainBuilder: _buildMain,
-      detailBuilder: _buildDetail,
-    );
+    return SplitPage(mainBuilder: _buildMain, detailBuilder: _buildDetail);
   }
 
   Widget _buildMain(BuildContext context, bool split) {
@@ -42,10 +39,7 @@ class ActionValuePage extends StatelessWidget {
               child: ActionPage(entries: actions),
             ),
           ),
-          const Divider(
-            height: 30,
-            thickness: 3,
-          ),
+          const Divider(height: 30, thickness: 3),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(4.0),

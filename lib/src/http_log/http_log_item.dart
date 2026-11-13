@@ -18,8 +18,9 @@ class HttpLogItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    MaterialColor effectiveStatusColor =
-        entry.error != null ? Colors.red : entry.statusColor;
+    MaterialColor effectiveStatusColor = entry.error != null
+        ? Colors.red
+        : entry.statusColor;
     Duration? duration = entry.duration;
     MaterialColor effectiveDurationColor = entry.durationColor;
 
@@ -60,9 +61,7 @@ class HttpLogItem extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 15.0),
                       child: Text(
                         entry.method?.toUpperCase() ?? "-",
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w900,
-                        ),
+                        style: const TextStyle(fontWeight: FontWeight.w900),
                       ),
                     ),
                     if (duration != null)
@@ -113,16 +112,12 @@ class HttpLogItem extends StatelessWidget {
               entry.uri?.toString() ?? "-",
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
           Row(
             children: [
-              Expanded(
-                child: Text(entry.request?.time?.toString() ?? ""),
-              ),
+              Expanded(child: Text(entry.request?.time?.toString() ?? "")),
               Expanded(
                 child: Text(
                   entry.responseTime?.toString() ?? "",

@@ -5,10 +5,7 @@ import 'debug_value.dart';
 class ValuePage extends StatelessWidget {
   final List<DebugValue> entries;
 
-  const ValuePage({
-    super.key,
-    required this.entries,
-  });
+  const ValuePage({super.key, required this.entries});
 
   @override
   Widget build(BuildContext context) {

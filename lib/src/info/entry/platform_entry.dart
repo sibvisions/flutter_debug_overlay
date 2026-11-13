@@ -30,8 +30,7 @@ class PlatformInfoEntry extends StatelessWidget {
       DebugStringProperty(
         "Package Config",
         Platform.packageConfig ?? "No flag specified",
-        tooltip:
-            "The --packages flag passed to the executable used to run the script in this isolate.",
+        tooltip: "The --packages flag passed to the executable used to run the script in this isolate.",
       ),
       DebugStringProperty("Path Separator", Platform.pathSeparator),
       DebugStringProperty("Executable", Platform.executable),

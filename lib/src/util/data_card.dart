@@ -32,18 +32,12 @@ class DataCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(15),
-        child: Padding(
-          padding: padding,
-          child: child,
-        ),
+        child: Padding(padding: padding, child: child),
       ),
     );
 
     if (constraints != null) {
-      card = ConstrainedBox(
-        constraints: constraints!,
-        child: card,
-      );
+      card = ConstrainedBox(constraints: constraints!, child: card);
     }
 
     return card;

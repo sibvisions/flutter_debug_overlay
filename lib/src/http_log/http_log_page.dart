@@ -67,16 +67,20 @@ class _HttpLogPageState extends State<HttpLogPage>
         List<String> searchQueries = searchFilter!.split(RegExp("\\s"));
         stream = stream.where((e) {
           for (String query in searchQueries) {
-            bool match = [
-              e.uri,
-              e.method,
-              e.request?.time,
-              e.response?.statusCode,
-              e.response?.time,
-              e.error?.time,
-              e.error?.error,
-            ].any((element) =>
-                element?.toString().toLowerCase().contains(query) ?? false);
+            bool match =
+                [
+                  e.uri,
+                  e.method,
+                  e.request?.time,
+                  e.response?.statusCode,
+                  e.response?.time,
+                  e.error?.time,
+                  e.error?.error,
+                ].any(
+                  (element) =>
+                      element?.toString().toLowerCase().contains(query) ??
+                      false,
+                );
             if (!match) {
               return false;
             }
@@ -128,9 +132,7 @@ class _HttpLogPageState extends State<HttpLogPage>
         useRootNavigator: false,
         barrierColor: Colors.transparent,
         builder: (context) => Scaffold(
-          appBar: AppBar(
-            title: const Text("HTTP Details"),
-          ),
+          appBar: AppBar(title: const Text("HTTP Details")),
           body: HttpLogDetailsPage(
             entry: entry,
             hiddenFields: widget.hiddenFields,
@@ -148,9 +150,7 @@ class _HttpLogPageState extends State<HttpLogPage>
     return Column(
       children: [
         if (filterEnabled) _buildFilter(context),
-        Expanded(
-          child: _buildInteractionsList(split, interactions),
-        ),
+        Expanded(child: _buildInteractionsList(split, interactions)),
       ],
     );
   }
@@ -163,10 +163,7 @@ class _HttpLogPageState extends State<HttpLogPage>
         children: [
           const Text(
             "Requests",
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -257,9 +254,7 @@ class _HttpLogPageState extends State<HttpLogPage>
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: Colors.grey,
-        ),
+        border: Border.all(color: Colors.grey),
       ),
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: currentEntry != null

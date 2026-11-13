@@ -69,16 +69,10 @@ class LogItem extends StatelessWidget {
               entry.message,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
-          Row(
-            children: [
-              Text(entry.time.toString()),
-            ],
-          ),
+          Row(children: [Text(entry.time.toString())]),
         ],
       ),
     );

@@ -7,10 +7,7 @@ import 'bucket.dart';
 ///
 /// If [maxStoredEntries] gets exceeded, the first entries are removed.
 class HttpBucket extends Bucket<HttpInteraction> {
-  HttpBucket({
-    super.maxStoredEntries,
-    super.allowDuplicates = true,
-  });
+  HttpBucket({super.maxStoredEntries, super.allowDuplicates = true});
 
   /// Returns the corresponding [HttpInteraction] to this [id].
   ///

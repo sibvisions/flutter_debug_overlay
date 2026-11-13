@@ -3,12 +3,7 @@ import 'dart:convert';
 import 'package:flutter/widgets.dart';
 import 'package:http_parser/http_parser.dart';
 
-enum BodyType {
-  json,
-  raw,
-  empty,
-  custom,
-}
+enum BodyType { json, raw, empty, custom }
 
 class DebugHttpHandler {
   /// Extracts [MediaType] from [headers], if applicable.
@@ -17,8 +12,9 @@ class DebugHttpHandler {
     if (contentType is List) {
       contentType = contentType.firstOrNull;
     }
-    MediaType? mediaType =
-        contentType != null ? MediaType.parse(contentType) : null;
+    MediaType? mediaType = contentType != null
+        ? MediaType.parse(contentType)
+        : null;
     return mediaType;
   }
 
@@ -64,9 +60,14 @@ class DebugHttpHandler {
   ///
   /// See also:
   /// * [determineBodyType]
-  Widget buildCustomBody(BuildContext context, Map<String, dynamic>? headers,
-      dynamic body, List<String> hiddenKeys) {
+  Widget buildCustomBody(
+    BuildContext context,
+    Map<String, dynamic>? headers,
+    dynamic body,
+    List<String> hiddenKeys,
+  ) {
     throw UnimplementedError(
-        'No handler for "${BodyType.custom}" implemented.');
+      'No handler for "${BodyType.custom}" implemented.',
+    );
   }
 }

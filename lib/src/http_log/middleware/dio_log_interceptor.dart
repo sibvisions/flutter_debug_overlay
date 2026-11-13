@@ -18,12 +18,14 @@ class DioLogInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     if (DebugOverlay.enabled) {
-      httpBucket.add(HttpInteraction(
-        id: options.hashCode,
-        uri: options.uri,
-        method: options.method,
-        request: convertRequest(options),
-      ));
+      httpBucket.add(
+        HttpInteraction(
+          id: options.hashCode,
+          uri: options.uri,
+          method: options.method,
+          request: convertRequest(options),
+        ),
+      );
     }
     return handler.next(options);
   }
@@ -94,10 +96,7 @@ class DioLogInterceptor extends Interceptor {
       error: error.error,
       stackTrace: error.stackTrace,
       time: DateTime.now(),
-      additionalData: {
-        "type": error.type,
-        "message": error.message,
-      },
+      additionalData: {"type": error.type, "message": error.message},
     );
   }
 }

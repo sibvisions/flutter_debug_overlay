@@ -66,8 +66,12 @@ class BodyItem extends StatelessWidget {
       case BodyType.empty:
         return null;
       case BodyType.custom:
-        return DebugOverlay.httpHandler
-            .buildCustomBody(context, headers, body, hiddenKeys);
+        return DebugOverlay.httpHandler.buildCustomBody(
+          context,
+          headers,
+          body,
+          hiddenKeys,
+        );
       case BodyType.json:
         return ConstrainedBox(
           constraints: const BoxConstraints(maxHeight: 350),

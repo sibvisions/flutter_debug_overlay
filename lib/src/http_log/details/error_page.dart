@@ -68,7 +68,8 @@ class ErrorPageState extends State<ErrorPage>
       physics: !Theme.of(context).useMaterial3
           ? const BouncingScrollPhysics()
           : null,
-      itemCount: widget.children.length +
+      itemCount:
+          widget.children.length +
           2 +
           (widget.httpInteraction.error?.additionalData != null ? 1 : 0),
       itemBuilder: (context, index) {
@@ -91,7 +92,8 @@ class ErrorPageState extends State<ErrorPage>
                   title: const Text("Error"),
                   expanded: true,
                   child: SelectableText(
-                      widget.httpInteraction.error!.error!.toString()),
+                    widget.httpInteraction.error!.error!.toString(),
+                  ),
                 );
               }
             }
@@ -103,12 +105,14 @@ class ErrorPageState extends State<ErrorPage>
           case 1:
             return ExpandableCard(
               title: const Text("Stack Trace"),
-              child: widget.httpInteraction.error?.stackTrace
+              child:
+                  widget.httpInteraction.error?.stackTrace
                           ?.toString()
                           .isNotEmpty ??
                       false
                   ? SelectableText(
-                      widget.httpInteraction.error!.stackTrace.toString())
+                      widget.httpInteraction.error!.stackTrace.toString(),
+                    )
                   : null,
             );
           case 2:
@@ -120,9 +124,7 @@ class ErrorPageState extends State<ErrorPage>
               hiddenKeys: widget.hiddenFields,
             );
           default:
-            return const Center(
-              child: Text("Empty"),
-            );
+            return const Center(child: Text("Empty"));
         }
       },
       separatorBuilder: (context, index) => const SizedBox(height: 12),

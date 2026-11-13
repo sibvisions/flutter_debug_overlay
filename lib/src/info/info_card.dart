@@ -17,10 +17,7 @@ class InfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DataCard(
-      padding: const EdgeInsets.only(
-        left: 16,
-        right: 4.5,
-      ),
+      padding: const EdgeInsets.only(left: 16, right: 4.5),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,10 +26,7 @@ class InfoCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(
-                    top: 16,
-                    bottom: 16,
-                  ),
+                  padding: const EdgeInsets.only(top: 16, bottom: 16),
                   child: DefaultTextStyle.merge(
                     style: Theme.of(context).textTheme.titleLarge,
                     child: title,
@@ -43,10 +37,7 @@ class InfoCard extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: const EdgeInsets.only(
-              bottom: 16,
-              right: 16 - 4.5,
-            ),
+            padding: const EdgeInsets.only(bottom: 16, right: 16 - 4.5),
             child: child,
           ),
         ],

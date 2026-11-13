@@ -27,80 +27,82 @@ class _HttpLogDetailsPageState extends State<HttpLogDetailsPage> {
   Widget build(BuildContext context) {
     List<Widget> children = [
       DataCard(
-        child: LayoutBuilder(builder: (context, constraints) {
-          return SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minWidth: constraints.maxWidth),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  ConstrainedBox(
-                    constraints: const BoxConstraints.tightFor(width: 100),
-                    child: Column(
-                      children: [
-                        SelectableText(
-                          widget.entry.method?.toUpperCase() ?? "-",
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    color: Colors.cyan.shade700,
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                        ),
-                        Text(
-                          "METHOD",
-                          style: Theme.of(context).textTheme.labelMedium,
-                        ),
-                      ],
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints.tightFor(width: 100),
+                      child: Column(
+                        children: [
+                          SelectableText(
+                            widget.entry.method?.toUpperCase() ?? "-",
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
+                                  color: Colors.cyan.shade700,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                          ),
+                          Text(
+                            "METHOD",
+                            style: Theme.of(context).textTheme.labelMedium,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(minWidth: 100),
-                    child: Column(
-                      children: [
-                        SelectableText(
-                          widget.entry.duration?.inMilliseconds.toString() ??
-                              "-",
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    color: widget.entry.durationColor,
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                        ),
-                        Text(
-                          "ms",
-                          style: Theme.of(context).textTheme.labelMedium,
-                        ),
-                      ],
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minWidth: 100),
+                      child: Column(
+                        children: [
+                          SelectableText(
+                            widget.entry.duration?.inMilliseconds.toString() ??
+                                "-",
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
+                                  color: widget.entry.durationColor,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                          ),
+                          Text(
+                            "ms",
+                            style: Theme.of(context).textTheme.labelMedium,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints.tightFor(width: 100),
-                    child: Column(
-                      children: [
-                        SelectableText(
-                          widget.entry.response?.statusCode.toString() ??
-                              (widget.entry.error != null ? "ERROR" : "-"),
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    color: widget.entry.error != null
-                                        ? Colors.red
-                                        : widget.entry.statusColor,
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                        ),
-                        Text(
-                          "STATUS",
-                          style: Theme.of(context).textTheme.labelMedium,
-                        ),
-                      ],
+                    ConstrainedBox(
+                      constraints: const BoxConstraints.tightFor(width: 100),
+                      child: Column(
+                        children: [
+                          SelectableText(
+                            widget.entry.response?.statusCode.toString() ??
+                                (widget.entry.error != null ? "ERROR" : "-"),
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
+                                  color: widget.entry.error != null
+                                      ? Colors.red
+                                      : widget.entry.statusColor,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                          ),
+                          Text(
+                            "STATUS",
+                            style: Theme.of(context).textTheme.labelMedium,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          );
-        }),
+            );
+          },
+        ),
       ),
       ExpandableCard(
         title: Text(
@@ -135,7 +137,8 @@ class _HttpLogDetailsPageState extends State<HttpLogDetailsPage> {
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   TextSpan(
-                      text: widget.entry.response?.time?.toString() ?? "-"),
+                    text: widget.entry.response?.time?.toString() ?? "-",
+                  ),
                 ],
               ),
             ),

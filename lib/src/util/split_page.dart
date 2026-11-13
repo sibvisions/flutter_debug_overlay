@@ -29,11 +29,7 @@ class _SplitPageState extends State<SplitPage> {
   void initState() {
     super.initState();
     _splitViewController = SplitViewController(
-      limits: widget.limits ??
-          [
-            WeightLimit(min: 0.35),
-            WeightLimit(min: 0.35),
-          ],
+      limits: widget.limits ?? [WeightLimit(min: 0.35), WeightLimit(min: 0.35)],
     );
   }
 
@@ -68,10 +64,7 @@ class _SplitPageState extends State<SplitPage> {
               isActive: true,
               color: Theme.of(context).colorScheme.primary,
             ),
-            children: [
-              main,
-              detail,
-            ],
+            children: [main, detail],
           );
         } else {
           return main;
