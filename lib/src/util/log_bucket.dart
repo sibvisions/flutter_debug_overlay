@@ -5,8 +5,5 @@ import 'bucket.dart';
 ///
 /// If [maxStoredEntries] gets exceeded, the first logs are removed.
 class LogBucket extends Bucket<LogEvent> {
-  LogBucket({
-    super.maxStoredEntries,
-    super.allowDuplicates,
-  });
+  LogBucket({super.maxStoredEntries, super.allowDuplicates});
 }

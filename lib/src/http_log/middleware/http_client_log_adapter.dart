@@ -28,12 +28,14 @@ class HttpClientLogAdapter {
   void onRequest(HttpClientRequest request, [Object? body]) {
     if (!DebugOverlay.enabled) return;
 
-    httpBucket.add(HttpInteraction(
-      id: request.hashCode,
-      uri: request.uri,
-      method: request.method,
-      request: convertRequest(request, body),
-    ));
+    httpBucket.add(
+      HttpInteraction(
+        id: request.hashCode,
+        uri: request.uri,
+        method: request.method,
+        request: convertRequest(request, body),
+      ),
+    );
   }
 
   void onResponse(
@@ -47,11 +49,7 @@ class HttpClientLogAdapter {
     httpBucket.addResponse(request.hashCode, resp);
   }
 
-  void onError(
-    HttpClientRequest request, [
-    Object? error,
-    StackTrace? stack,
-  ]) {
+  void onError(HttpClientRequest request, [Object? error, StackTrace? stack]) {
     if (!DebugOverlay.enabled) return;
 
     var err = convertError(error, stack);
@@ -74,10 +72,7 @@ class HttpClientLogAdapter {
         : body;
   }
 
-  HttpRequest convertRequest(
-    HttpClientRequest request, [
-    Object? body,
-  ]) {
+  HttpRequest convertRequest(HttpClientRequest request, [Object? body]) {
     var headers = extractHeaders(request.headers);
     return HttpRequest(
       headers: headers,
@@ -99,10 +94,7 @@ class HttpClientLogAdapter {
     );
   }
 
-  HttpResponse convertResponse(
-    HttpClientResponse response, [
-    Object? body,
-  ]) {
+  HttpResponse convertResponse(HttpClientResponse response, [Object? body]) {
     var headers = extractHeaders(response.headers);
     return HttpResponse(
       headers: headers,
@@ -121,10 +113,6 @@ class HttpClientLogAdapter {
   }
 
   HttpError convertError([Object? e, StackTrace? stack]) {
-    return HttpError(
-      error: e,
-      stackTrace: stack,
-      time: DateTime.now(),
-    );
+    return HttpError(error: e, stackTrace: stack, time: DateTime.now());
   }
 }

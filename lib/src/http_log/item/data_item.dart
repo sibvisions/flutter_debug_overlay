@@ -51,28 +51,28 @@ class DataItem extends StatelessWidget {
       ],
       child: data != null && (data is! String || data.isNotEmpty)
           ? (showAsJson
-              ? ConstrainedBox(
-                  constraints: const BoxConstraints(maxHeight: 350),
-                  child: JsonWidget(
-                    controller: controller,
-                    json: data,
-                    initialExpandDepth: initialExpandDepth,
-                    hiddenKeys: hiddenKeys,
-                    keyColor: Theme.of(context).colorScheme.primary,
-                    hiddenColor: Theme.of(context).colorScheme.primary,
-                    onLongPress: (node) {
-                      Utils.copyToClipboard(
-                        context,
-                        value: Utils.encodePrettyJson(node),
-                        title: "JSON",
-                      );
-                    },
-                  ),
-                )
-              : SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: SelectableText(data.toString()),
-                ))
+                ? ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 350),
+                    child: JsonWidget(
+                      controller: controller,
+                      json: data,
+                      initialExpandDepth: initialExpandDepth,
+                      hiddenKeys: hiddenKeys,
+                      keyColor: Theme.of(context).colorScheme.primary,
+                      hiddenColor: Theme.of(context).colorScheme.primary,
+                      onLongPress: (node) {
+                        Utils.copyToClipboard(
+                          context,
+                          value: Utils.encodePrettyJson(node),
+                          title: "JSON",
+                        );
+                      },
+                    ),
+                  )
+                : SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: SelectableText(data.toString()),
+                  ))
           : null,
     );
   }

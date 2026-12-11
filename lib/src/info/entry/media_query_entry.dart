@@ -16,7 +16,8 @@ class MediaQueryInfoEntry extends StatelessWidget {
   }
 
   static Future<List<DebugPropertyNode>> _retrieveInfo(
-      BuildContext context) async {
+    BuildContext context,
+  ) async {
     var data = MediaQuery.maybeOf(context);
     if (data == null) {
       data = MediaQueryData.fromView(View.of(context));
@@ -30,8 +31,7 @@ class MediaQueryInfoEntry extends StatelessWidget {
         "Size",
         data.size,
         defaultValue: Size.zero,
-        tooltip:
-            "The size of the media in logical pixels (e.g, the size of the screen).",
+        tooltip: "The size of the media in logical pixels (e.g, the size of the screen).",
       ),
       DebugDoubleProperty(
         "Device Pixel Ratio",
@@ -44,20 +44,14 @@ class MediaQueryInfoEntry extends StatelessWidget {
         data.size * data.devicePixelRatio,
         tooltip: "The size of the media in device pixels.",
       ),
-      DebugEnumProperty(
-        "Orientation",
-        data.orientation,
-      ),
+      DebugEnumProperty("Orientation", data.orientation),
       DebugDoubleProperty(
         "Text Scale Factor",
         data.textScaler.scale(1),
         defaultValue: 1,
         tooltip: "The number of font pixels for each logical pixel",
       ),
-      DebugEnumProperty(
-        "Platform Brightness",
-        data.platformBrightness,
-      ),
+      DebugEnumProperty("Platform Brightness", data.platformBrightness),
       DebugProperty(
         "Padding",
         data.padding,
@@ -69,14 +63,16 @@ class MediaQueryInfoEntry extends StatelessWidget {
         "View Insets",
         data.viewInsets,
         defaultValue: EdgeInsets.zero,
-        tooltip: "The parts of the display that are completely obscured by"
+        tooltip:
+            "The parts of the display that are completely obscured by"
             " system UI, typically by the device's keyboard.",
       ),
       DebugProperty(
         "System Gesture Insets",
         data.systemGestureInsets,
         defaultValue: EdgeInsets.zero,
-        tooltip: "The areas along the edges of the display where the system"
+        tooltip:
+            "The areas along the edges of the display where the system"
             " consumes certain input events and blocks delivery"
             " of those events to the app.",
       ),
@@ -97,8 +93,7 @@ class MediaQueryInfoEntry extends StatelessWidget {
         "Accessible Navigation",
         value: data.accessibleNavigation,
         ifTrue: "Use accessible navigation",
-        tooltip:
-            "Whether the user is using an accessibility service like TalkBack or VoiceOver to interact with the application.",
+        tooltip: "Whether the user is using an accessibility service like TalkBack or VoiceOver to interact with the application.",
       ),
       DebugFlagProperty(
         "Invert Colors",
@@ -126,10 +121,13 @@ class MediaQueryInfoEntry extends StatelessWidget {
         value: data.boldText,
         ifTrue: "Use bold text",
       ),
-      DebugEnumProperty(
-        "Navigation Mode",
-        data.navigationMode,
+      DebugFlagProperty(
+        "Supports announce",
+        value: data.supportsAnnounce,
+        ifTrue: "Supports announce",
+        tooltip: "Whether accessibility announcements are supported on the current platform.",
       ),
+      DebugEnumProperty("Navigation Mode", data.navigationMode),
       DebugBlock(
         name: "Gesture Settings",
         children: [
@@ -137,17 +135,55 @@ class MediaQueryInfoEntry extends StatelessWidget {
             "Touch Slop",
             data.gestureSettings.touchSlop,
             ifNull: "unset",
-            tooltip:
-                "The number of logical pixels a pointer is allowed to drift before it is considered an intentional touch.",
+            tooltip: "The number of logical pixels a pointer is allowed to drift before it is considered an intentional touch.",
           ),
           DebugDoubleProperty(
             "Pan Slop",
             data.gestureSettings.panSlop,
             ifNull: "unset",
-            tooltip:
-                "The number of logical pixels a pointer is allowed to drift before it is considered an intentional pan.",
+            tooltip: "The number of logical pixels a pointer is allowed to drift before it is considered an intentional pan.",
           ),
         ],
+      ),
+      DebugFlagProperty(
+        "System Context Menu",
+        value: data.supportsShowingSystemContextMenu,
+        ifTrue: "Supports showing the system context menu",
+      ),
+      DebugProperty(
+        "Line Height Scale Factor Override",
+        data.lineHeightScaleFactorOverride,
+        ifNull: "unset",
+        tooltip: "The height of the text, as a multiple of the font size.",
+      ),
+      DebugBlock(
+        name: "Spacing Overrides",
+        children: [
+          DebugProperty(
+            "Letter",
+            data.letterSpacingOverride,
+            ifNull: "unset",
+            tooltip: "The amount of space (in logical pixels) to add between each letter in a piece of text.",
+          ),
+          DebugProperty(
+            "Word",
+            data.wordSpacingOverride,
+            ifNull: "unset",
+            tooltip: "The amount of space (in logical pixels) to add at each sequence of white-space (i.e. between each word) in a piece of text.",
+          ),
+          DebugProperty(
+            "Paragraph",
+            data.paragraphSpacingOverride,
+            ifNull: "unset",
+            tooltip: "The amount of space (in logical pixels) to add following each paragraph in a piece of text.",
+          ),
+        ],
+      ),
+      DebugProperty(
+        "Display corner radii",
+        data.displayCornerRadii,
+        ifNull: "Unknown",
+        tooltip: "The radii of the display corners in logical pixels.",
       ),
     ];
   }

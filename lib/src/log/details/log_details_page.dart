@@ -7,10 +7,7 @@ import '../log_event.dart';
 class LogDetailsPage extends StatefulWidget {
   final LogEvent entry;
 
-  const LogDetailsPage({
-    super.key,
-    required this.entry,
-  });
+  const LogDetailsPage({super.key, required this.entry});
 
   @override
   State<LogDetailsPage> createState() => _LogDetailsPageState();
@@ -21,56 +18,56 @@ class _LogDetailsPageState extends State<LogDetailsPage> {
   Widget build(BuildContext context) {
     List<Widget> children = [
       DataCard(
-        child: LayoutBuilder(builder: (context, constraints) {
-          return SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minWidth: constraints.maxWidth),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  ConstrainedBox(
-                    constraints: const BoxConstraints.tightFor(width: 100),
-                    child: Column(
-                      children: [
-                        SelectableText(
-                          widget.entry.level.name.toUpperCase(),
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    color: widget.entry.levelColor,
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                        ),
-                        Text(
-                          "LEVEL",
-                          style: Theme.of(context).textTheme.labelMedium,
-                        ),
-                      ],
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    ConstrainedBox(
+                      constraints: const BoxConstraints.tightFor(width: 100),
+                      child: Column(
+                        children: [
+                          SelectableText(
+                            widget.entry.level.name.toUpperCase(),
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
+                                  color: widget.entry.levelColor,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                          ),
+                          Text(
+                            "LEVEL",
+                            style: Theme.of(context).textTheme.labelMedium,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(minWidth: 200),
-                    child: Column(
-                      children: [
-                        SelectableText(
-                          widget.entry.time.toString(),
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                        ),
-                        Text(
-                          "TIME",
-                          style: Theme.of(context).textTheme.labelMedium,
-                        ),
-                      ],
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minWidth: 200),
+                      child: Column(
+                        children: [
+                          SelectableText(
+                            widget.entry.time.toString(),
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(fontWeight: FontWeight.w900),
+                          ),
+                          Text(
+                            "TIME",
+                            style: Theme.of(context).textTheme.labelMedium,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          );
-        }),
+            );
+          },
+        ),
       ),
       ExpandableCard(
         title: const Text("Message"),

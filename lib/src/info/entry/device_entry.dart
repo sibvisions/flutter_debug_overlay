@@ -26,9 +26,7 @@ class DeviceInfoEntry extends StatelessWidget {
     if (Platform.isLinux) return _retrieveLinuxInfo();
     if (Platform.isMacOS) return _retrieveMacOSInfo();
     if (Platform.isFuchsia) return [DebugStringProperty("OS", "Fuchsia")];
-    return [
-      DebugStringProperty("OS", Platform.operatingSystem),
-    ];
+    return [DebugStringProperty("OS", Platform.operatingSystem)];
   }
 
   static Future<List<DebugPropertyNode>> _retrieveWebInfo() async {
@@ -37,27 +35,15 @@ class DeviceInfoEntry extends StatelessWidget {
       DebugBlock(
         name: "Browser: ${info.browserName.name}",
         properties: [
-          DebugStringProperty(
-            "Vendor",
-            info.vendor,
-          ),
+          DebugStringProperty("Vendor", info.vendor),
           DebugStringProperty(
             "Vendor Version",
             info.vendorSub,
             defaultValue: "",
           ),
-          DebugStringProperty(
-            "Codename",
-            info.appCodeName,
-          ),
-          DebugStringProperty(
-            "Version",
-            info.appVersion,
-          ),
-          DebugStringProperty(
-            "Build Number",
-            info.productSub,
-          ),
+          DebugStringProperty("Codename", info.appCodeName),
+          DebugStringProperty("Version", info.appVersion),
+          DebugStringProperty("Build Number", info.productSub),
         ],
       ),
       DebugStringProperty("Language", info.language),
@@ -85,10 +71,7 @@ class DeviceInfoEntry extends StatelessWidget {
         properties: [
           DebugStringProperty("Build Type", info.type),
           DebugStringProperty("Build Tags", info.tags),
-          DebugStringProperty(
-            "Fingerprint",
-            info.fingerprint,
-          ),
+          DebugStringProperty("Fingerprint", info.fingerprint),
           DebugIterableProperty(
             "Supported 32-Bit ABIs",
             info.supported32BitAbis,
@@ -97,14 +80,8 @@ class DeviceInfoEntry extends StatelessWidget {
             "Supported 64-Bit ABIs",
             info.supported64BitAbis,
           ),
-          DebugIterableProperty(
-            "Supported ABIs",
-            info.supportedAbis,
-          ),
-          DebugIterableProperty(
-            "System Features",
-            info.systemFeatures,
-          ),
+          DebugIterableProperty("Supported ABIs", info.supportedAbis),
+          DebugIterableProperty("System Features", info.systemFeatures),
         ],
         children: [
           DebugBlock(
@@ -136,10 +113,7 @@ class DeviceInfoEntry extends StatelessWidget {
                 info.version.codename,
                 defaultValue: "REL",
               ),
-              DebugStringProperty(
-                "Incremental",
-                info.version.incremental,
-              ),
+              DebugStringProperty("Incremental", info.version.incremental),
             ],
           ),
         ],
@@ -164,12 +138,7 @@ class DeviceInfoEntry extends StatelessWidget {
           DebugStringProperty("Hostname", info.host),
           DebugStringProperty("Changelist Number / Label", info.id),
         ],
-        children: [
-          DebugStringProperty(
-            "Display Build ID",
-            info.display,
-          ),
-        ],
+        children: [DebugStringProperty("Display Build ID", info.display)],
       ),
     ];
   }
@@ -244,11 +213,7 @@ class DeviceInfoEntry extends StatelessWidget {
       DebugBlock(
         name: info.prettyName,
         children: [
-          DebugStringProperty(
-            "ID",
-            info.id,
-            defaultValue: "linux",
-          ),
+          DebugStringProperty("ID", info.id, defaultValue: "linux"),
           DebugIterableProperty("ID-like", info.idLike),
           DebugStringProperty("Version", info.version, defaultValue: null),
           DebugStringProperty("Version ID", info.versionId, defaultValue: null),
@@ -259,16 +224,8 @@ class DeviceInfoEntry extends StatelessWidget {
           ),
           DebugStringProperty("Build ID", info.buildId, defaultValue: null),
           DebugStringProperty("Variant", info.variant, defaultValue: null),
-          DebugStringProperty(
-            "Variant ID",
-            info.variantId,
-            defaultValue: null,
-          ),
-          DebugStringProperty(
-            "Machine ID",
-            info.machineId,
-            defaultValue: null,
-          ),
+          DebugStringProperty("Variant ID", info.variantId, defaultValue: null),
+          DebugStringProperty("Machine ID", info.machineId, defaultValue: null),
         ],
       ),
     ];
@@ -281,23 +238,14 @@ class DeviceInfoEntry extends StatelessWidget {
         name: "macOS",
         children: [
           DebugStringProperty("OS Release", info.osRelease),
-          DebugStringProperty(
-            "Kernel Version",
-            info.kernelVersion,
-          ),
+          DebugStringProperty("Kernel Version", info.kernelVersion),
           DebugStringProperty("Architecture", info.arch),
           DebugStringProperty("Device Model", info.model),
           DebugStringProperty("Computer Name", info.computerName),
           DebugStringProperty("Host Name", info.hostName),
           DebugIntProperty("Active CPUs", info.activeCPUs),
-          DebugStringProperty(
-            "Memory Size",
-            "${info.memorySize}",
-          ),
-          DebugStringProperty(
-            "CPU Frequency",
-            "${info.cpuFrequency}Hz",
-          ),
+          DebugStringProperty("Memory Size", "${info.memorySize}"),
+          DebugStringProperty("CPU Frequency", "${info.cpuFrequency}Hz"),
         ],
       ),
     ];

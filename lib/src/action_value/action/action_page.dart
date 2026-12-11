@@ -5,10 +5,7 @@ import 'debug_action.dart';
 class ActionPage extends StatelessWidget {
   final List<DebugAction> entries;
 
-  const ActionPage({
-    super.key,
-    required this.entries,
-  });
+  const ActionPage({super.key, required this.entries});
 
   @override
   Widget build(BuildContext context) {

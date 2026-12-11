@@ -15,10 +15,7 @@ import 'log_item.dart';
 class LogPage extends StatefulWidget {
   final LogBucket bucket;
 
-  const LogPage({
-    super.key,
-    required this.bucket,
-  });
+  const LogPage({super.key, required this.bucket});
 
   @override
   State<LogPage> createState() => _LogPageState();
@@ -71,12 +68,10 @@ class _LogPageState extends State<LogPage>
         List<String> searchQueries = searchFilter!.split(RegExp("\\s"));
         stream = stream.where((e) {
           for (String query in searchQueries) {
-            bool match = [
-              e.message,
-              e.error,
-              e.time,
-            ].any((element) =>
-                element?.toString().toLowerCase().contains(query) ?? false);
+            bool match = [e.message, e.error, e.time].any(
+              (element) =>
+                  element?.toString().toLowerCase().contains(query) ?? false,
+            );
             if (!match) {
               return false;
             }
@@ -127,14 +122,10 @@ class _LogPageState extends State<LogPage>
         useRootNavigator: false,
         barrierColor: Colors.transparent,
         builder: (context) => Scaffold(
-          appBar: AppBar(
-            title: const Text("Log Details"),
-          ),
+          appBar: AppBar(title: const Text("Log Details")),
           body: Padding(
             padding: const EdgeInsets.all(8.0),
-            child: LogDetailsPage(
-              entry: entry,
-            ),
+            child: LogDetailsPage(entry: entry),
           ),
         ),
       ).then((value) => setState(() => currentEntry = entry));
@@ -145,9 +136,7 @@ class _LogPageState extends State<LogPage>
     return Column(
       children: [
         if (filterEnabled) _buildFilter(context),
-        Expanded(
-          child: _buildLogsList(split, logs),
-        ),
+        Expanded(child: _buildLogsList(split, logs)),
       ],
     );
   }
@@ -159,10 +148,7 @@ class _LogPageState extends State<LogPage>
         children: [
           const Text(
             "Logs",
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -227,10 +213,7 @@ class _LogPageState extends State<LogPage>
   Widget _buildLogsList(bool split, Iterable<LogEvent> logs) {
     if (logs.isEmpty) {
       return Center(
-        child: Text(
-          "No logs",
-          style: Theme.of(context).textTheme.titleLarge!,
-        ),
+        child: Text("No logs", style: Theme.of(context).textTheme.titleLarge!),
       );
     }
 
@@ -242,8 +225,9 @@ class _LogPageState extends State<LogPage>
         return LogItem(
           key: ObjectKey(logEvent),
           entry: logEvent,
-          selected:
-              split && currentEntry != null ? currentEntry == logEvent : false,
+          selected: split && currentEntry != null
+              ? currentEntry == logEvent
+              : false,
           onSelected: () {
             currentEntry = logEvent;
             if (split) {
@@ -262,15 +246,11 @@ class _LogPageState extends State<LogPage>
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: Colors.grey,
-        ),
+        border: Border.all(color: Colors.grey),
       ),
       padding: const EdgeInsets.all(12),
       child: currentEntry != null
-          ? LogDetailsPage(
-              entry: currentEntry!,
-            )
+          ? LogDetailsPage(entry: currentEntry!)
           : Center(
               child: Text(
                 "No selection",

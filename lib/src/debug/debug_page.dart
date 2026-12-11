@@ -3,10 +3,7 @@ import 'package:material_ui/material_ui.dart';
 class DebugPage extends StatefulWidget {
   final List<Widget> entries;
 
-  const DebugPage({
-    super.key,
-    required this.entries,
-  });
+  const DebugPage({super.key, required this.entries});
 
   @override
   State<DebugPage> createState() => _DebugPageState();

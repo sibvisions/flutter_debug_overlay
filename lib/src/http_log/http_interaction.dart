@@ -47,22 +47,22 @@ class HttpInteraction {
   static MaterialColor getStatusColor(int? statusCode) => statusCode == null
       ? Colors.grey
       : statusCode < 200
-          ? Colors.blue
-          : statusCode < 300
-              ? Colors.green
-              : statusCode < 400
-                  ? Colors.blue
-                  : statusCode < 500
-                      ? Colors.orange
-                      : Colors.red;
+      ? Colors.blue
+      : statusCode < 300
+      ? Colors.green
+      : statusCode < 400
+      ? Colors.blue
+      : statusCode < 500
+      ? Colors.orange
+      : Colors.red;
 
   static MaterialColor getDurationColor(Duration? duration) => duration == null
       ? Colors.grey
       : duration.inMilliseconds < 150
-          ? Colors.green
-          : duration.inMilliseconds < 500
-              ? Colors.orange
-              : Colors.red;
+      ? Colors.green
+      : duration.inMilliseconds < 500
+      ? Colors.orange
+      : Colors.red;
 }
 
 class HttpRequest {
@@ -81,21 +81,21 @@ class HttpRequest {
   }) : body = DebugOverlay.httpHandler.tryParseBody(body);
 
   HttpRequest.fromJson(Map<String, dynamic> json)
-      : this(
-          headers: json["headers"],
-          parameters: json["parameters"],
-          body: json["body"],
-          time: json["time"],
-          additionalData: json["additionalData"],
-        );
+    : this(
+        headers: json["headers"],
+        parameters: json["parameters"],
+        body: json["body"],
+        time: json["time"],
+        additionalData: json["additionalData"],
+      );
 
   Map<String, dynamic> toJson() => {
-        "headers": headers,
-        "parameters": parameters,
-        "body": body,
-        "time": time,
-        "additionalData": additionalData,
-      };
+    "headers": headers,
+    "parameters": parameters,
+    "body": body,
+    "time": time,
+    "additionalData": additionalData,
+  };
 
   HttpRequest copyWith({
     Map<String, dynamic>? headers,
@@ -132,23 +132,23 @@ class HttpResponse {
   }) : body = DebugOverlay.httpHandler.tryParseBody(body);
 
   HttpResponse.fromJson(Map<String, dynamic> json)
-      : this(
-          statusCode: json["statusCode"],
-          statusMessage: json["statusMessage"],
-          headers: json["headers"],
-          body: json["body"],
-          time: json["time"],
-          additionalData: json["additionalData"],
-        );
+    : this(
+        statusCode: json["statusCode"],
+        statusMessage: json["statusMessage"],
+        headers: json["headers"],
+        body: json["body"],
+        time: json["time"],
+        additionalData: json["additionalData"],
+      );
 
   Map<String, dynamic> toJson() => {
-        "statusCode": statusCode,
-        "statusMessage": statusMessage,
-        "headers": headers,
-        "body": body,
-        "time": time,
-        "additionalData": additionalData,
-      };
+    "statusCode": statusCode,
+    "statusMessage": statusMessage,
+    "headers": headers,
+    "body": body,
+    "time": time,
+    "additionalData": additionalData,
+  };
 
   HttpResponse copyWith({
     int? statusCode,
@@ -175,30 +175,25 @@ class HttpError {
   final DateTime? time;
   final Map<String, dynamic>? additionalData;
 
-  HttpError({
-    this.error,
-    this.stackTrace,
-    this.time,
-    this.additionalData,
-  });
+  HttpError({this.error, this.stackTrace, this.time, this.additionalData});
 
   bool containsData() =>
       error != null || stackTrace != null || additionalData != null;
 
   HttpError.fromJson(Map<String, dynamic> json)
-      : this(
-          error: json["error"],
-          stackTrace: json["stackTrace"],
-          time: json["time"],
-          additionalData: json["additionalData"],
-        );
+    : this(
+        error: json["error"],
+        stackTrace: json["stackTrace"],
+        time: json["time"],
+        additionalData: json["additionalData"],
+      );
 
   Map<String, dynamic> toJson() => {
-        "error": error,
-        "stackTrace": stackTrace,
-        "time": time,
-        "additionalData": additionalData,
-      };
+    "error": error,
+    "stackTrace": stackTrace,
+    "time": time,
+    "additionalData": additionalData,
+  };
 
   HttpError copyWith({
     Object? error,

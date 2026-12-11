@@ -29,14 +29,18 @@ class HttpLogClient extends http.BaseClient {
       var effectiveRequest = request;
       if (enabled) {
         var requestBody = await request.finalize().toBytes();
-        httpBucket.add(HttpInteraction(
-          id: request.hashCode,
-          uri: request.url,
-          method: request.method,
-          request: convertRequest(request, requestBody),
-        ));
-        effectiveRequest =
-            _copyRequest(request, http.ByteStream.fromBytes(requestBody));
+        httpBucket.add(
+          HttpInteraction(
+            id: request.hashCode,
+            uri: request.url,
+            method: request.method,
+            request: convertRequest(request, requestBody),
+          ),
+        );
+        effectiveRequest = _copyRequest(
+          request,
+          http.ByteStream.fromBytes(requestBody),
+        );
       }
 
       http.StreamedResponse response = await _inner.send(effectiveRequest);
@@ -136,10 +140,6 @@ class HttpLogClient extends http.BaseClient {
   }
 
   HttpError convertError([Object? e, StackTrace? stack]) {
-    return HttpError(
-      error: e,
-      stackTrace: stack,
-      time: DateTime.now(),
-    );
+    return HttpError(error: e, stackTrace: stack, time: DateTime.now());
   }
 }

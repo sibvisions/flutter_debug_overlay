@@ -15,24 +15,21 @@ class EnumerationPoints extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultTextStyle.merge(
-      style: const TextStyle(
-        fontWeight: FontWeight.bold,
-      ),
+      style: const TextStyle(fontWeight: FontWeight.bold),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (var entry in entries.entries)
             InkWell(
-              onLongPress: onLongPress != null &&
+              onLongPress:
+                  onLongPress != null &&
                       !hiddenFields.any((e) => e == entry.key.toLowerCase())
                   ? () => onLongPress?.call(entry)
                   : null,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 32),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8.0,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -46,10 +43,7 @@ class EnumerationPoints extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 10),
-                      Text(
-                        "${entry.key}:",
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      Text("${entry.key}:", overflow: TextOverflow.ellipsis),
                       const SizedBox(width: 5),
                       hiddenFields.any((e) => e == entry.key.toLowerCase())
                           ? Align(

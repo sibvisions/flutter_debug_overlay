@@ -38,11 +38,11 @@ abstract class DebugPropertyNode {
     this.showName = true,
     this.showSeparator = true,
   }) : assert(
-          name == null || !name.endsWith(":"),
-          "Names must not end with colons.\n"
-          "name:\n"
-          '  "$name"',
-        );
+         name == null || !name.endsWith(":"),
+         "Names must not end with colons.\n"
+         "name:\n"
+         '  "$name"',
+       );
 
   Object? get value;
 
@@ -66,14 +66,10 @@ class DebugBlock extends DebugPropertyNode {
     super.showSeparator,
     this.value,
     String? description,
-    List<DebugPropertyNode> children = const [],
-    List<DebugPropertyNode> properties = const [],
-  })  : _description = description ?? '',
-        _children = children,
-        _properties = properties,
-        super(
-          showName: showName && name != null,
-        );
+    this._children = const [],
+    this._properties = const [],
+  }) : _description = description ?? '',
+       super(showName: showName && name != null);
 
   final List<DebugPropertyNode> _children;
   final List<DebugPropertyNode> _properties;
@@ -291,13 +287,8 @@ class DebugFlagProperty extends DebugProperty<bool> {
     super.tooltip,
     bool showName = false,
     Object? defaultValue,
-  })  : assert(ifTrue != null || ifFalse != null),
-        super(
-          name,
-          value,
-          showName: showName,
-          defaultValue: defaultValue,
-        );
+  }) : assert(ifTrue != null || ifFalse != null),
+       super(name, value, showName: showName, defaultValue: defaultValue);
 
   /// Description to use if the property [value] is true.
   final String? ifTrue;
@@ -376,11 +367,7 @@ class DebugIterableProperty<T> extends DebugProperty<Iterable<T>> {
 
 class DebugEnumProperty<T extends Enum?> extends DebugProperty<T> {
   /// Create a diagnostics property that displays an enum.
-  DebugEnumProperty(
-    String super.name,
-    super.value, {
-    super.defaultValue,
-  });
+  DebugEnumProperty(String super.name, super.value, {super.defaultValue});
 
   @override
   String valueToString() {

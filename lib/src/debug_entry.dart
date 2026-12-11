@@ -66,10 +66,7 @@ class DebugEntry extends StatelessWidget {
             ),
           ),
         ),
-        Padding(
-          padding: contentPadding,
-          child: child,
-        ),
+        Padding(padding: contentPadding, child: child),
         const SizedBox(height: 12.5),
       ],
     );

@@ -8,11 +8,7 @@ class HeaderItem extends StatelessWidget {
   final Map<String, dynamic>? headers;
   final List<String> hiddenFields;
 
-  const HeaderItem(
-    this.headers, {
-    super.key,
-    this.hiddenFields = const [],
-  });
+  const HeaderItem(this.headers, {super.key, this.hiddenFields = const []});
 
   @override
   Widget build(BuildContext context) {

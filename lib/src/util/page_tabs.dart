@@ -31,64 +31,62 @@ class PageTabs extends StatelessWidget {
     List<bool> selected;
     final int page = currentItem;
 
-    selected = [
-      for (int i = 0; i < items.length; i++) i == page,
-    ];
+    selected = [for (int i = 0; i < items.length; i++) i == page];
 
     return Column(
       children: [
         if (items.length > 1)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-            child: LayoutBuilder(builder: (context, constraints) {
-              return SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Container(
-                  padding: EdgeInsets.zero,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color:
-                        Theme.of(context).colorScheme.surfaceContainerHighest,
-                  ),
-                  height: 40,
-                  child: ToggleButtons(
-                    borderRadius: BorderRadius.circular(20),
-                    onPressed: (index) => onTabPressed.call(index),
-                    textStyle: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 18,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Container(
+                    padding: EdgeInsets.zero,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      color: Theme.of(context)
+                          .colorScheme
+                          .surfaceContainerHighest,
                     ),
-                    constraints: BoxConstraints(
-                      minWidth: max(
-                        48.0,
-                        (constraints.maxWidth) / items.length,
+                    height: 40,
+                    child: ToggleButtons(
+                      borderRadius: BorderRadius.circular(20),
+                      onPressed: (index) => onTabPressed.call(index),
+                      textStyle: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 18,
                       ),
-                      minHeight: double.infinity,
-                    ),
-                    renderBorder: false,
-                    isSelected: selected,
-                    selectedColor: Theme.of(context).colorScheme.onPrimary,
-                    fillColor: Theme.of(context).colorScheme.primary,
-                    children: [
-                      for (String itemName in items.keys)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 24),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(itemName),
-                          ),
+                      constraints: BoxConstraints(
+                        minWidth: max(
+                          48.0,
+                          (constraints.maxWidth) / items.length,
                         ),
-                    ],
+                        minHeight: double.infinity,
+                      ),
+                      renderBorder: false,
+                      isSelected: selected,
+                      selectedColor: Theme.of(context).colorScheme.onPrimary,
+                      fillColor: Theme.of(context).colorScheme.primary,
+                      children: [
+                        for (String itemName in items.keys)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 24),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(itemName),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            }),
+                );
+              },
+            ),
           ),
         if (subHeader != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: subHeader!,
-          ),
+          Padding(padding: const EdgeInsets.only(top: 8), child: subHeader!),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
